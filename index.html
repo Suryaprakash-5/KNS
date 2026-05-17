@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KNS Luxury Restaurant — An unparalleled fine-dining experience with world-class cuisine, elegant ambiance, and bespoke service." />
+  <meta name="keywords" content="KNS Restaurant, luxury dining, fine dining, premium food, gourmet restaurant" />
+  <meta property="og:title" content="KNS Luxury Restaurant" />
+  <meta property="og:description" content="An unparalleled fine-dining experience." />
+  <title>KNS Luxury Restaurant | Fine Dining Redefined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/search.css" />
+  <link rel="stylesheet" href="css/tracking.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+
+  <!-- ══ LOADER ══ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-k">K</span><span class="loader-n">N</span><span class="loader-s">S</span>
+      </div>
+      <div class="loader-tagline">Fine Dining Redefined</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" id="nav-logo-link">
+        <span class="logo-text">KNS</span>
+        <span class="logo-sub">LUXURY</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-btn search-btn" id="search-toggle" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="nav-btn cart-btn" id="cart-toggle" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a href="#contact" class="nav-reserve-btn">Reserve Table</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ SEARCH OVERLAY ══ -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-container">
+      <button class="search-close" id="search-close" aria-label="Close">✕</button>
+      <div class="search-header">
+        <h2>Search Our Menu</h2>
+        <div class="search-input-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="search-input" placeholder="Search dishes, cuisines…" autocomplete="off" />
+        </div>
+        <div class="search-filters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="veg">Vegetarian</button>
+          <button class="filter-chip" data-filter="non-veg">Non-Veg</button>
+          <button class="filter-chip" data-filter="dessert">Desserts</button>
+          <button class="filter-chip" data-filter="drinks">Drinks</button>
+        </div>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ══ CART DRAWER ══ -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Order</h2>
+      <button class="cart-drawer-close" id="cart-drawer-close" aria-label="Close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+        <span>Add delicious items from our menu</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal</span><span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="cart-tax">
+        <span>Taxes & Fees (5%)</span><span id="cart-tax">₹0</span>
+      </div>
+      <div class="cart-total">
+        <span>Total</span><span id="cart-total">₹0</span>
+      </div>
+      <div class="delivery-options">
+        <h4>Delivery Method</h4>
+        <label class="delivery-opt">
+          <input type="radio" name="delivery" value="delivery" checked id="opt-delivery" /> Home Delivery
+        </label>
+        <label class="delivery-opt">
+          <input type="radio" name="delivery" value="pickup" id="opt-pickup" /> Pickup
+        </label>
+        <label class="delivery-opt">
+          <input type="radio" name="delivery" value="dine" id="opt-dine" /> Dine-In
+        </label>
+      </div>
+      <div class="address-section" id="address-section">
+        <div class="address-toggle">
+          <button class="addr-btn active" id="btn-gps">📍 Use GPS</button>
+          <button class="addr-btn" id="btn-pin">🔢 Enter PIN</button>
+        </div>
+        <div id="gps-section">
+          <button class="detect-btn" id="detect-location">Detect My Location</button>
+          <p class="detected-addr" id="detected-addr"></p>
+        </div>
+        <div id="pin-section" style="display:none">
+          <input type="text" id="pincode-input" placeholder="Enter PIN code" maxlength="6" class="pin-input" />
+          <button class="detect-btn" id="fetch-pin">Fetch Location</button>
+          <p class="detected-addr" id="pin-addr"></p>
+        </div>
+      </div>
+      <div class="payment-options">
+        <h4>Payment Method</h4>
+        <label class="payment-opt"><input type="radio" name="payment" value="upi" checked /> UPI / GPay</label>
+        <label class="payment-opt"><input type="radio" name="payment" value="card" /> Debit / Credit Card</label>
+        <label class="payment-opt"><input type="radio" name="payment" value="cod" /> Cash on Delivery</label>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Place Order</button>
+    </div>
+  </aside>
+
+  <!-- ══ TRACKING MODAL ══ -->
+  <div class="tracking-overlay" id="tracking-overlay" style="display:none">
+    <div class="tracking-modal">
+      <button class="tracking-close" id="tracking-close">✕</button>
+      <div class="tracking-header">
+        <h2>Order Tracking</h2>
+        <span class="order-id" id="order-id-display"></span>
+      </div>
+      <div class="tracking-steps">
+        <div class="t-step active" id="step-placed">
+          <div class="t-step-icon">✓</div>
+          <div class="t-step-info"><strong>Order Placed</strong><span>Just now</span></div>
+        </div>
+        <div class="t-connector"></div>
+        <div class="t-step" id="step-preparing">
+          <div class="t-step-icon">👨‍🍳</div>
+          <div class="t-step-info"><strong>Preparing</strong><span>~15 mins</span></div>
+        </div>
+        <div class="t-connector"></div>
+        <div class="t-step" id="step-out">
+          <div class="t-step-icon">🛵</div>
+          <div class="t-step-info"><strong>On the Way</strong><span>~20 mins</span></div>
+        </div>
+        <div class="t-connector"></div>
+        <div class="t-step" id="step-delivered">
+          <div class="t-step-icon">🏠</div>
+          <div class="t-step-info"><strong>Delivered</strong><span>Estimated arrival</span></div>
+        </div>
+      </div>
+      <div class="tracking-map">
+        <div class="map-placeholder">
+          <div class="map-pulse"></div>
+          <div class="map-dot"></div>
+          <div class="map-route"></div>
+          <p>Real-time GPS Tracking</p>
+        </div>
+      </div>
+      <div class="tracking-eta">
+        <span>Estimated Delivery</span>
+        <strong id="eta-time">35 minutes</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HERO SECTION ══ -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="hero-particles" id="hero-particles"></div>
+      <div class="hero-gradient"></div>
+    </div>
+    <div class="hero-floating-dishes" id="hero-dishes"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Est. 2010 · Hyderabad</div>
+      <h1 class="hero-title">
+        <span class="hero-title-line" data-delay="0">Experience</span>
+        <span class="hero-title-line gold" data-delay="150">Culinary</span>
+        <span class="hero-title-line" data-delay="300">Excellence</span>
+      </h1>
+      <p class="hero-subtitle">Where every dish tells a story of passion, culture, and the finest ingredients sourced from around the world.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="hero-btn primary">Explore Menu</a>
+        <a href="#contact" class="hero-btn secondary">Reserve Table</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>500+</strong><span>Dishes</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><strong>15+</strong><span>Years</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><strong>50K+</strong><span>Guests</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══ FEATURES STRIP ══ -->
+  <section class="features-strip">
+    <div class="features-inner">
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <div><strong>Farm to Table</strong><span>Fresh ingredients daily</span></div>
+      </div>
+      <div class="feature-sep"></div>
+      <div class="feature-item">
+        <div class="feature-icon">👨‍🍳</div>
+        <div><strong>Michelin Trained</strong><span>World-class chefs</span></div>
+      </div>
+      <div class="feature-sep"></div>
+      <div class="feature-item">
+        <div class="feature-icon">🚀</div>
+        <div><strong>30 Min Delivery</strong><span>Lightning fast</span></div>
+      </div>
+      <div class="feature-sep"></div>
+      <div class="feature-item">
+        <div class="feature-icon">⭐</div>
+        <div><strong>4.9 Rating</strong><span>50,000+ reviews</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MENU SECTION ══ -->
+  <section id="menu" class="menu-section">
+    <div class="section-header">
+      <div class="section-badge">Our Menu</div>
+      <h2 class="section-title">A Feast for <span class="gold">Every Palate</span></h2>
+      <p class="section-sub">From royal biryanis to artisan desserts — crafted with passion</p>
+    </div>
+    <div class="menu-tabs" id="menu-tabs">
+      <button class="menu-tab active" data-category="starters">Starters</button>
+      <button class="menu-tab" data-category="mains">Mains</button>
+      <button class="menu-tab" data-category="biryani">Biryani</button>
+      <button class="menu-tab" data-category="desserts">Desserts</button>
+      <button class="menu-tab" data-category="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <!-- ══ ABOUT SECTION ══ -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-img-frame">
+          <div class="about-img-placeholder">
+            <span>🍽️</span>
+          </div>
+          <div class="about-badge-float">
+            <strong>15+</strong>
+            <span>Years of Excellence</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-badge">Our Story</div>
+        <h2 class="section-title">Crafted with <span class="gold">Love & Legacy</span></h2>
+        <p>Founded in 2010 in the heart of Hyderabad, KNS Luxury Restaurant was born from a singular vision — to create an extraordinary dining experience that honours the rich culinary traditions of India while embracing global flavours.</p>
+        <p>Our Michelin-trained chefs source only the finest ingredients, working with local farmers and global suppliers to bring every dish to life. Every plate that leaves our kitchen carries the weight of tradition and the lightness of innovation.</p>
+        <div class="about-values">
+          <div class="value-item"><div class="value-icon">🌱</div><strong>Sustainable</strong></div>
+          <div class="value-item"><div class="value-icon">🏆</div><strong>Award-Winning</strong></div>
+          <div class="value-item"><div class="value-icon">❤️</div><strong>Made with Love</strong></div>
+        </div>
+        <a href="#contact" class="hero-btn primary" style="display:inline-flex;margin-top:2rem">Book a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GALLERY SECTION ══ -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header">
+      <div class="section-badge">Gallery</div>
+      <h2 class="section-title">Visual <span class="gold">Delights</span></h2>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testimonials-section">
+    <div class="section-header">
+      <div class="section-badge">Reviews</div>
+      <h2 class="section-title">What Our <span class="gold">Guests Say</span></h2>
+    </div>
+    <div class="testimonials-track" id="testimonials-track">
+      <div class="testimonials-inner" id="testimonials-inner"></div>
+    </div>
+    <div class="testimonial-dots" id="testimonial-dots"></div>
+  </section>
+
+  <!-- ══ CONTACT SECTION ══ -->
+  <section id="contact" class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-badge">Get in Touch</div>
+        <h2 class="section-title">Reserve Your <span class="gold">Experience</span></h2>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <span class="cd-icon">📍</span>
+            <div><strong>Location</strong><p>Road No. 12, Banjara Hills, Hyderabad – 500034</p></div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="cd-icon">📞</span>
+            <div><strong>Phone</strong><p>+91 98765 43210</p></div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="cd-icon">🕐</span>
+            <div><strong>Hours</strong><p>Daily: 11:00 AM – 11:30 PM</p></div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="cd-icon">✉️</span>
+            <div><strong>Email</strong><p>reservations@knsluxury.in</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="reservation-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="res-name">Full Name</label>
+              <input type="text" id="res-name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="res-phone">Phone</label>
+              <input type="tel" id="res-phone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="res-date">Date</label>
+              <input type="date" id="res-date" required />
+            </div>
+            <div class="form-group">
+              <label for="res-time">Time</label>
+              <input type="time" id="res-time" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="res-guests">Number of Guests</label>
+            <select id="res-guests">
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option selected>4 Guests</option>
+              <option>6 Guests</option>
+              <option>8+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-note">Special Requests</label>
+            <textarea id="res-note" rows="3" placeholder="Dietary requirements, occasion, etc."></textarea>
+          </div>
+          <button type="submit" class="checkout-btn">Confirm Reservation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">KNS<span>LUXURY</span></div>
+        <p>Fine dining redefined. An experience that lingers long after the last course.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <a href="#">Fine Dining</a>
+        <a href="#">Catering</a>
+        <a href="#">Private Events</a>
+        <a href="#">Home Delivery</a>
+        <a href="#">Gift Cards</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get exclusive offers and seasonal menus.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address" id="newsletter-email" />
+          <button id="newsletter-btn">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 KNS Luxury Restaurant. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══ TOAST ══ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ══ SUCCESS ANIMATION ══ -->
+  <div class="success-overlay" id="success-overlay" style="display:none">
+    <div class="success-modal">
+      <div class="success-icon">✓</div>
+      <h2>Order Placed!</h2>
+      <p id="success-msg">Your delicious meal is being prepared.</p>
+      <button class="checkout-btn" id="track-order-btn">Track Order</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/testimonials.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

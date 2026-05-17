@@ -1,0 +1,210 @@
+/* ══ SEARCH OVERLAY ══ */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+  overflow-y: auto;
+}
+
+.search-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.search-container {
+  width: 100%;
+  max-width: 760px;
+  padding: 0 1.5rem 3rem;
+  position: relative;
+}
+
+.search-close {
+  position: absolute;
+  top: -60px;
+  right: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  color: var(--white-70);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.search-close:hover {
+  background: var(--white-10);
+  color: var(--white);
+}
+
+.search-header {
+  margin-bottom: 2rem;
+}
+
+.search-header h2 {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--black-3);
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  transition: var(--transition);
+}
+
+.search-input-wrap:focus-within {
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+.search-input-wrap svg { color: var(--white-30); flex-shrink: 0; }
+
+#search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-size: 1.1rem;
+  font-family: var(--ff-sans);
+}
+
+#search-input::placeholder { color: var(--white-30); }
+
+/* Filters */
+.search-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.filter-chip {
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--white-50);
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  transition: var(--transition);
+}
+
+.filter-chip:hover {
+  color: var(--white);
+  background: var(--white-10);
+}
+
+.filter-chip.active {
+  background: var(--gold-dark);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+/* Results */
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.search-empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 3rem;
+  color: var(--white-30);
+  font-size: 1rem;
+}
+
+.search-empty span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+/* Search result card */
+.search-card {
+  background: var(--black-2);
+  border: 1px solid var(--white-05);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  transition: var(--transition);
+  animation: cardEnter 0.3s ease both;
+}
+
+.search-card:hover {
+  border-color: var(--gold-dark);
+  background: var(--black-3);
+  transform: translateY(-2px);
+}
+
+.search-card-emoji {
+  font-size: 2.5rem;
+  width: 50px;
+  height: 50px;
+  background: var(--black-3);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.search-card-info { flex: 1; min-width: 0; }
+
+.search-card-name {
+  font-family: var(--ff-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-card-price {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.search-add-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--gold-dark);
+  color: var(--black);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.search-add-btn:hover {
+  background: var(--gold);
+  transform: scale(1.1);
+}
