@@ -23,7 +23,7 @@ pipeline {
                     docker run -d \
                         --name kns-container \
                         --restart unless-stopped \
-                        -p 80:80 \
+                        -p 8081:80 \
                         kns-restaurant:v1
                 '''
             }
